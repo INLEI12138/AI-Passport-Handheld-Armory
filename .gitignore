@@ -1,0 +1,18 @@
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+.vscode/
+.idea/
+
+# Generated repository-local links; canonical skill sources live in skills/.
+/.agents/skills/passport-develop
+/.agents/skills/passport-setup
+/.agents/skills/passport-build
+/.agents/skills/passport-device-test
+/.agents/skills/passport-debug
+
+# Source photos used by tools/weapon_import.py are third-party product pictures and are
+# not published. Keep them locally in assets/weapons/user/; only our own drawing is tracked.
+assets/weapons/user/*
+!assets/weapons/user/aa12-mag-drawn.png

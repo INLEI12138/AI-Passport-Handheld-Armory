@@ -1,0 +1,1017 @@
+{
+  "art": {
+    "style": "pixel",
+    "pixel": 1,
+    "smooth": 0.4,
+    "step": 1,
+    "detail": 9
+  },
+  "weapons": [
+    {
+      "id": "x95",
+      "name": "X95",
+      "category": "突击步枪",
+      "group": "assault",
+      "image": "user/x95.png",
+      "rotate": 43,
+      "capacity": 30,
+      "rpm": 850,
+      "modes": [
+        "auto",
+        "semi"
+      ],
+      "mag": {
+        "poly": [
+          [
+            333,
+            662
+          ],
+          [
+            436,
+            646
+          ],
+          [
+            449,
+            655
+          ],
+          [
+            478,
+            802
+          ],
+          [
+            474,
+            818
+          ],
+          [
+            372,
+            852
+          ],
+          [
+            360,
+            843
+          ]
+        ],
+        "image": "user/x95-mag.png",
+        "angle": 4,
+        "brightness": 0.62,
+        "drop_angle": -10,
+        "scale": 0.84,
+        "offset": [
+          -20,
+          0
+        ]
+      },
+      "recoil": {
+        "back": 7,
+        "up": 4
+      },
+      "attachments": [
+        {
+          "image": "user/x95-eotech-ref.png",
+          "crop": [
+            1595,
+            72,
+            720,
+            300
+          ],
+          "width": 215,
+          "at": [
+            533,
+            479
+          ],
+          "anchor": "bottom-left",
+          "background": "segment",
+          "background_dark": 0.5,
+          "background_hole_fill": 0.002
+        }
+      ],
+      "sound": {
+        "preset": "rifle_556",
+        "pitch": 1.04
+      }
+    },
+    {
+      "id": "mcx",
+      "name": "MCX",
+      "category": "卡宾枪",
+      "group": "assault",
+      "image": "user/mcx-photo2.png",
+      "rotate": -22.5,
+      "background": "segment",
+      "background_dark": 0.45,
+      "background_tan_sat": 0.1,
+      "background_hole_fill": 3e-05,
+      "capacity": 30,
+      "rpm": 850,
+      "modes": [
+        "auto",
+        "semi"
+      ],
+      "mag": {
+        "poly": [
+          [
+            1076,
+            978
+          ],
+          [
+            1265,
+            1044
+          ],
+          [
+            1246,
+            1118
+          ],
+          [
+            1195,
+            1324
+          ],
+          [
+            1186,
+            1335
+          ],
+          [
+            1002,
+            1321
+          ],
+          [
+            996,
+            1311
+          ],
+          [
+            1053,
+            1069
+          ]
+        ],
+        "image": "user/x95-mag.png",
+        "angle": 10.5,
+        "brightness": 0.62,
+        "drop_angle": -8,
+        "grow": 3,
+        "scale": 0.9
+      },
+      "port": {
+        "poly": [
+          [
+            1139,
+            760
+          ],
+          [
+            1327,
+            829
+          ],
+          [
+            1313,
+            866
+          ],
+          [
+            1125,
+            798
+          ]
+        ]
+      },
+      "recoil": {
+        "back": 6,
+        "up": 4
+      },
+      "coords": "original",
+      "sound": {
+        "preset": "rifle_556",
+        "pitch": 0.96
+      }
+    },
+    {
+      "id": "xm7",
+      "name": "XM7",
+      "category": "步枪",
+      "group": "battle",
+      "image": "user/xm7.png",
+      "crop": [
+        0,
+        0,
+        1680,
+        536
+      ],
+      "erase": [
+        [
+          815,
+          400,
+          865,
+          136
+        ]
+      ],
+      "capacity": 20,
+      "rpm": 750,
+      "modes": [
+        "auto",
+        "semi"
+      ],
+      "mag": {
+        "box": [
+          655,
+          396,
+          147,
+          138
+        ],
+        "image": "user/xm7-mag-l7.png",
+        "grow": 2,
+        "scale": 0.78
+      },
+      "port": {
+        "box": [
+          648,
+          266,
+          150,
+          40
+        ]
+      },
+      "recoil": {
+        "back": 8,
+        "up": 5
+      },
+      "attachments": [
+        {
+          "image": "user/xm7-suppressed-ref.png",
+          "crop": [
+            2,
+            46,
+            96,
+            27
+          ],
+          "flip": true,
+          "bg_tolerance": 30,
+          "width": 265,
+          "at": [
+            1286,
+            263
+          ],
+          "anchor": "left-mid",
+          "clear": [
+            [
+              1292,
+              236,
+              120,
+              56
+            ]
+          ]
+        }
+      ],
+      "sound": {
+        "preset": "suppressed_rifle"
+      }
+    },
+    {
+      "id": "g28",
+      "name": "G28",
+      "category": "精确射手步枪",
+      "group": "battle",
+      "image": "user/g28.png",
+      "crop": [
+        0,
+        0,
+        800,
+        270
+      ],
+      "erase": [
+        [
+          80,
+          183,
+          165,
+          50
+        ]
+      ],
+      "capacity": 20,
+      "rpm": 600,
+      "modes": [
+        "semi"
+      ],
+      "mag": {
+        "box": [
+          347,
+          175,
+          75,
+          73
+        ],
+        "image": "user/g28-mag.png",
+        "grow": 2,
+        "scale": 0.86
+      },
+      "recoil": {
+        "back": 9,
+        "up": 6
+      },
+      "sound": {
+        "preset": "battle_762"
+      },
+      "port": {
+        "box": [
+          344,
+          107,
+          64,
+          17
+        ]
+      }
+    },
+    {
+      "id": "qbz191",
+      "name": "QBZ-191",
+      "category": "突击步枪",
+      "group": "assault",
+      "image": "user/qbz191-drawing.png",
+      "crop": [
+        0,
+        0,
+        624,
+        215
+      ],
+      "capacity": 30,
+      "rpm": 750,
+      "modes": [
+        "auto",
+        "semi"
+      ],
+      "mag": {
+        "style": "rock",
+        "pivot": [
+          312,
+          82
+        ],
+        "poly": [
+          [
+            246,
+            81
+          ],
+          [
+            313,
+            79
+          ],
+          [
+            318,
+            96
+          ],
+          [
+            332,
+            140
+          ],
+          [
+            347,
+            176
+          ],
+          [
+            344,
+            184
+          ],
+          [
+            303,
+            209
+          ],
+          [
+            289,
+            206
+          ],
+          [
+            272,
+            172
+          ],
+          [
+            254,
+            131
+          ],
+          [
+            244,
+            100
+          ]
+        ],
+        "grow": 3
+      },
+      "port": {
+        "box": [
+          246,
+          38,
+          56,
+          10
+        ]
+      },
+      "recoil": {
+        "back": 7,
+        "up": 4
+      },
+      "sound": {
+        "preset": "rifle_58"
+      }
+    },
+    {
+      "id": "ak47",
+      "name": "AK-47",
+      "category": "突击步枪",
+      "group": "assault",
+      "image": "user/ak47.png",
+      "crop": [
+        0,
+        190,
+        1200,
+        365
+      ],
+      "capacity": 30,
+      "rpm": 600,
+      "modes": [
+        "auto",
+        "semi"
+      ],
+      "mag": {
+        "style": "rock",
+        "pivot": [
+          612,
+          128
+        ],
+        "poly": [
+          [
+            532,
+            129
+          ],
+          [
+            612,
+            127
+          ],
+          [
+            630,
+            175
+          ],
+          [
+            650,
+            220
+          ],
+          [
+            675,
+            255
+          ],
+          [
+            700,
+            275
+          ],
+          [
+            722,
+            292
+          ],
+          [
+            715,
+            310
+          ],
+          [
+            685,
+            360
+          ],
+          [
+            670,
+            360
+          ],
+          [
+            623,
+            313
+          ],
+          [
+            573,
+            253
+          ],
+          [
+            543,
+            203
+          ],
+          [
+            528,
+            153
+          ]
+        ],
+        "image": "user/ak47-mag.png",
+        "grow": 3,
+        "background": "saturated"
+      },
+      "port": {
+        "box": [
+          540,
+          50,
+          112,
+          14
+        ]
+      },
+      "recoil": {
+        "back": 9,
+        "up": 7
+      },
+      "sound": {
+        "preset": "battle_762",
+        "pitch": 1.08
+      },
+      "art": {
+        "warm": false,
+        "remap": {
+          "orange": "brown",
+          "tan": "brown"
+        }
+      },
+      "desaturate": {
+        "keep": [
+          [
+            [
+              15,
+              75
+            ],
+            [
+              326,
+              75
+            ],
+            [
+              330,
+              145
+            ],
+            [
+              290,
+              160
+            ],
+            [
+              60,
+              240
+            ],
+            [
+              15,
+              240
+            ]
+          ],
+          [
+            [
+              330,
+              136
+            ],
+            [
+              432,
+              136
+            ],
+            [
+              405,
+              200
+            ],
+            [
+              375,
+              262
+            ],
+            [
+              308,
+              258
+            ],
+            [
+              308,
+              215
+            ]
+          ],
+          [
+            [
+              686,
+              66
+            ],
+            [
+              894,
+              66
+            ],
+            [
+              894,
+              118
+            ],
+            [
+              700,
+              138
+            ],
+            [
+              686,
+              124
+            ]
+          ],
+          [
+            [
+              743,
+              28
+            ],
+            [
+              894,
+              28
+            ],
+            [
+              894,
+              64
+            ],
+            [
+              743,
+              64
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "glock18c",
+      "name": "GLOCK 18C",
+      "category": "全自动手枪",
+      "group": "pistol",
+      "image": "user/glock18c.png",
+      "capacity": 33,
+      "rpm": 1200,
+      "modes": [
+        "semi",
+        "auto"
+      ],
+      "mag": {
+        "poly": [
+          [
+            98,
+            403
+          ],
+          [
+            215,
+            403
+          ],
+          [
+            153,
+            628
+          ],
+          [
+            157,
+            640
+          ],
+          [
+            152,
+            657
+          ],
+          [
+            37,
+            657
+          ],
+          [
+            35,
+            640
+          ],
+          [
+            44,
+            632
+          ]
+        ],
+        "image": "user/glock-mag33.png",
+        "grow": 3,
+        "saturation": 0.35,
+        "brightness": 0.85,
+        "drop_angle": 16
+      },
+      "slide": {
+        "box": [
+          112,
+          30,
+          542,
+          80
+        ]
+      },
+      "recoil": {
+        "back": 10,
+        "up": 9
+      },
+      "erase": [
+        [
+          575,
+          645,
+          115,
+          40
+        ]
+      ],
+      "sound": {
+        "preset": "pistol_auto"
+      }
+    },
+    {
+      "id": "p320",
+      "name": "P320",
+      "category": "手枪",
+      "group": "pistol",
+      "image": "user/p320.png",
+      "capacity": 21,
+      "rpm": 450,
+      "modes": [
+        "semi"
+      ],
+      "mag": {
+        "poly": [
+          [
+            128,
+            1013
+          ],
+          [
+            378,
+            1013
+          ],
+          [
+            368,
+            1090
+          ],
+          [
+            358,
+            1128
+          ],
+          [
+            98,
+            1128
+          ],
+          [
+            108,
+            1060
+          ]
+        ],
+        "image": "user/p320-mag.png",
+        "angle": -8.5,
+        "drop_angle": 16.5,
+        "saturation": 0.7
+      },
+      "slide": {
+        "box": [
+          178,
+          25,
+          1290,
+          210
+        ]
+      },
+      "recoil": {
+        "back": 9,
+        "up": 8
+      },
+      "sound": {
+        "preset": "pistol_9mm",
+        "pitch": 0.95
+      }
+    },
+    {
+      "id": "mp5",
+      "name": "MP5",
+      "category": "冲锋枪",
+      "group": "smg",
+      "image": "user/mp5.png",
+      "capacity": 30,
+      "rpm": 800,
+      "modes": [
+        "semi",
+        "auto"
+      ],
+      "mag": {
+        "poly": [
+          [
+            786,
+            474
+          ],
+          [
+            846,
+            458
+          ],
+          [
+            858,
+            520
+          ],
+          [
+            880,
+            600
+          ],
+          [
+            905,
+            660
+          ],
+          [
+            932,
+            702
+          ],
+          [
+            927,
+            712
+          ],
+          [
+            884,
+            734
+          ],
+          [
+            878,
+            728
+          ],
+          [
+            858,
+            690
+          ],
+          [
+            835,
+            640
+          ],
+          [
+            812,
+            580
+          ],
+          [
+            797,
+            525
+          ]
+        ],
+        "image": "user/mp5-mag.png",
+        "grow": 3,
+        "angle": 13,
+        "brightness": 1.15
+      },
+      "recoil": {
+        "back": 7,
+        "up": 5
+      },
+      "sound": {
+        "preset": "smg_9mm"
+      }
+    },
+    {
+      "id": "vector",
+      "name": "Vector",
+      "category": "冲锋枪",
+      "group": "smg",
+      "image": "user/vector.png",
+      "capacity": 33,
+      "rpm": 1200,
+      "modes": [
+        "semi",
+        "auto"
+      ],
+      "mag": {
+        "poly": [
+          [
+            930,
+            688
+          ],
+          [
+            1030,
+            689
+          ],
+          [
+            940,
+            957
+          ],
+          [
+            856,
+            946
+          ],
+          [
+            852,
+            930
+          ]
+        ],
+        "image": "user/vector-mag.png",
+        "grow": 3,
+        "drop_angle": 17
+      },
+      "port": {
+        "box": [
+          1014,
+          345,
+          94,
+          66
+        ]
+      },
+      "recoil": {
+        "back": 5,
+        "up": 3
+      },
+      "sound": {
+        "preset": "suppressed_smg",
+        "pitch": 0.9
+      },
+      "shell": {
+        "len": 7
+      },
+      "default_mode": "auto"
+    },
+    {
+      "id": "mp7",
+      "name": "MP7A1",
+      "category": "冲锋枪",
+      "group": "smg",
+      "image": "user/mp7.png",
+      "capacity": 40,
+      "rpm": 950,
+      "modes": [
+        "semi",
+        "auto"
+      ],
+      "mag": {
+        "poly": [
+          [
+            531,
+            596
+          ],
+          [
+            608,
+            596
+          ],
+          [
+            620,
+            655
+          ],
+          [
+            628,
+            690
+          ],
+          [
+            638,
+            722
+          ],
+          [
+            635,
+            730
+          ],
+          [
+            593,
+            738
+          ],
+          [
+            562,
+            738
+          ],
+          [
+            545,
+            670
+          ],
+          [
+            533,
+            620
+          ]
+        ],
+        "image": "user/mp7-mag.png",
+        "grow": 3,
+        "drop_angle": -12
+      },
+      "recoil": {
+        "back": 6,
+        "up": 4
+      },
+      "sound": {
+        "preset": "suppressed_smg",
+        "pitch": 1.12
+      },
+      "shell": {
+        "len": 7,
+        "thick": 3
+      },
+      "port": {
+        "box": [
+          492,
+          409,
+          106,
+          22
+        ]
+      },
+      "default_mode": "auto"
+    },
+    {
+      "id": "aa12",
+      "name": "AA-12",
+      "category": "全自动霰弹枪",
+      "group": "shotgun",
+      "image": "user/aa12.png",
+      "capacity": 8,
+      "rpm": 300,
+      "modes": [
+        "semi",
+        "auto"
+      ],
+      "mag": {
+        "poly": [
+          [
+            507,
+            210
+          ],
+          [
+            574,
+            210
+          ],
+          [
+            576,
+            372
+          ],
+          [
+            521,
+            373
+          ]
+        ],
+        "image": "user/aa12-mag-drawn.png",
+        "grow": 3
+      },
+      "port": {
+        "box": [
+          487,
+          174,
+          82,
+          22
+        ]
+      },
+      "recoil": {
+        "back": 13,
+        "up": 11
+      },
+      "sound": {
+        "preset": "shotgun_12g"
+      }
+    }
+  ]
+}
