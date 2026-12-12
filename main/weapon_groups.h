@@ -12,6 +12,13 @@ static inline const char *wpn_group_name(int group) {
     return (group >= 0 && group < WPN_GROUP_COUNT) ? NAMES[group] : "?";
 }
 
+// 英文名：full 用于标题，short 用于分类卡片（卡片宽度放不下 "Assault Rifles"）。
+static inline const char *wpn_group_name_en(int group, bool full) {
+    static const char *const FULL[WPN_GROUP_COUNT] = { "Pistols", "Assault Rifles", "Battle Rifles", "SMGs", "Shotguns" };
+    static const char *const SHORT[WPN_GROUP_COUNT] = { "Pistols", "Assault", "Battle", "SMGs", "Shotguns" };
+    return (group >= 0 && group < WPN_GROUP_COUNT) ? (full ? FULL : SHORT)[group] : "?";
+}
+
 // 该分类有几把枪。
 static inline size_t wpn_group_count(const wpn_def_t *defs, size_t n, int group) {
     size_t c = 0;

@@ -50,6 +50,13 @@ FIT_W, FIT_H = 176, 124             # keep in sync with main/weapon_layout.h
 MODES = {"semi": 0, "burst": 1, "auto": 2}
 GROUPS = {"pistol": 0, "assault": 1, "battle": 2, "smg": 3, "shotgun": 4}   # 与 main/weapon_types.h 的 wpn_group_t 一致
 # 各分类默认弹壳（像素）：9mm 短，5.56 中，7.62×51 长；12 号霰弹壳粗、红色塑料壳身 + 铜壳头
+# 英文界面的类别名：清单里可写 "category_en" 覆盖；没写就查这张表，查不到报错。
+CATEGORY_EN = {
+    "手枪": "Pistol", "全自动手枪": "Auto Pistol", "冲锋枪": "SMG", "卡宾枪": "Carbine",
+    "步枪": "Rifle", "突击步枪": "Assault Rifle", "战斗步枪": "Battle Rifle",
+    "精确射手步枪": "DMR", "狙击步枪": "Sniper Rifle", "霰弹枪": "Shotgun",
+    "全自动霰弹枪": "Auto Shotgun", "机枪": "Machine Gun",
+}
 SHELL_LEN = [6, 8, 10, 6, 10]
 SHELL_THICK = [4, 4, 4, 4, 6]
 SHELL_RGB = [0xD6A848, 0xD6A848, 0xD6A848, 0xD6A848, 0xC2302A]
@@ -814,6 +821,15 @@ def pixel_flash(img: Image.Image, pixel: int) -> Image.Image:
 # per-weapon build
 # ----------------------------------------------------------------------------
 
+def category_en(w: dict) -> str:
+    if w.get("category_en"):
+        return str(w["category_en"]).strip()
+    cat = str(w.get("category", "")).strip()
+    if cat in CATEGORY_EN:
+        return CATEGORY_EN[cat]
+    fail(f"{w.get('id')}: 类别“{cat}”没有英文名，请在清单里加 \"category_en\"")
+
+
 def infer_group(category: str) -> int:
     if "霰弹" in category:
         return GROUPS["shotgun"]
@@ -1097,6 +1113,7 @@ def build_weapon(w: dict, src_root: Path, art: dict | None = None) -> dict:
         "id": wid,
         "name": w["name"].strip(),
         "category": str(w.get("category", "武器")).strip(),
+        "category_en": category_en(w),
         "group": group,
         "capacity": int(w.get("capacity", 30)),
         "rpm": int(w.get("rpm", 600)),
@@ -1186,7 +1203,7 @@ def write_weapon_data(weapons: list[dict], out: Path, art: dict | None = None) -
         snd = {k: sound(f"{p}_{k}", v) for k, v in w["sounds"].items()}
         rows.append(
             "    {\n"
-            f"        .id = {c_str(w['id'])}, .name = {c_str(w['name'])}, .category = {c_str(w['category'])}, .group = {w['group']},\n"
+            f"        .id = {c_str(w['id'])}, .name = {c_str(w['name'])}, .category = {c_str(w['category'])}, .category_en = {c_str(w['category_en'])}, .group = {w['group']},\n"
             f"        .capacity = {w['capacity']}, .rpm = {w['rpm']}, .modes = {w['modes']}, .default_mode = {w['default_mode']},\n"
             f"        .body = {body},\n"
             f"        .mag = {mag}, .mag_pos = {{{w['mag_pos'][0]}, {w['mag_pos'][1]}}},\n"

@@ -5,7 +5,7 @@ mode="${1:---all}"
 repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 
 usage() {
-    echo "Usage: $0 [--all|--static|--firmware]" >&2
+    echo "Usage: [APP_LANG=en] $0 [--all|--static|--firmware]" >&2
 }
 
 run_static_checks() {
@@ -113,21 +113,29 @@ run_firmware_checks() (
         return 1
     fi
 
+    local defaults="${repo_root}/sdkconfig.defaults"
+    local suffix=""
+    # APP_LANG=en: English UI (Kconfig APP_LANG_EN), output ...-full-en.bin
+    if [[ "${APP_LANG:-zh}" == "en" ]]; then
+        defaults="${defaults};${repo_root}/sdkconfig.lang_en"
+        suffix="-en"
+    fi
+
     validation_build_dir="$(mktemp -d /tmp/ai-passport-firmware.XXXXXX)"
     trap 'case "${validation_build_dir}" in /tmp/ai-passport-firmware.*) rm -rf -- "${validation_build_dir}" ;; esac' EXIT
 
-    SDKCONFIG_DEFAULTS="${repo_root}/sdkconfig.defaults" \
+    SDKCONFIG_DEFAULTS="${defaults}" \
         idf.py -B "${validation_build_dir}" \
         -D "SDKCONFIG=${validation_build_dir}/sdkconfig" build
     idf.py -B "${validation_build_dir}" merge-bin \
         -o "${validation_build_dir}/FoloToy-AI-Passport-full.bin"
     python3 tools/verify_firmware.py "${validation_build_dir}"
     PYTHONDONTWRITEBYTECODE=1 python3 tools/archive_firmware.py create \
-        "${validation_build_dir}" --archive-root "${repo_root}/build/firmware"
+        "${validation_build_dir}" --archive-root "${repo_root}/build/firmware${suffix}"
     mkdir -p "${repo_root}/build"
     install -m 0644 \
         "${validation_build_dir}/FoloToy-AI-Passport-full.bin" \
-        "${repo_root}/build/FoloToy-AI-Passport-full.bin"
+        "${repo_root}/build/FoloToy-AI-Passport-full${suffix}.bin"
     echo "Firmware build: PASS"
 )
 

@@ -39,6 +39,9 @@ int main(void) {
 
     assert(strcmp(wpn_group_name(WPN_GROUP_BATTLE), "战斗步枪") == 0);
     assert(strcmp(wpn_group_name(WPN_GROUP_SHOTGUN), "霰弹枪") == 0);
+    assert(strcmp(wpn_group_name_en(WPN_GROUP_ASSAULT, true), "Assault Rifles") == 0);
+    assert(strcmp(wpn_group_name_en(WPN_GROUP_ASSAULT, false), "Assault") == 0);
+    assert(strcmp(wpn_group_name_en(9, true), "?") == 0);
     assert(wpn_group_step_nonempty(d, n, WPN_GROUP_SHOTGUN, +1) == WPN_GROUP_PISTOL);   // wraps from the last group
     assert(strcmp(wpn_group_name(9), "?") == 0);
     return 0;

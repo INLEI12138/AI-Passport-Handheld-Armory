@@ -1,0 +1,16 @@
+menu "Weapon simulator"
+
+    choice APP_LANGUAGE
+        prompt "UI language"
+        default APP_LANG_ZH
+        help
+            Language of every on-screen string. Build the English firmware with
+            APP_LANG=en ./tools/validate.sh --firmware (adds sdkconfig.lang_en).
+
+        config APP_LANG_ZH
+            bool "Simplified Chinese"
+        config APP_LANG_EN
+            bool "English"
+    endchoice
+
+endmenu

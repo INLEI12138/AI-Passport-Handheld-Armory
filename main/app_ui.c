@@ -15,6 +15,7 @@
 #include "app_fonts.h"
 #include "esp_log.h"
 #include "esp_timer.h"
+#include "app_lang.h"
 #include "lvgl.h"
 #include "sfx.h"
 #include "sfx_mix.h"
@@ -183,6 +184,12 @@ static lv_obj_t *plain(lv_obj_t *parent) {
     return o;
 }
 
+// 语言相关的名称（TR 见 app_lang.h）
+static const char *mode_name(wpn_mode_t m) { return TR(wpn_mode_name(m), wpn_mode_name_en(m)); }
+static const char *group_title(int g) { return TR(wpn_group_name(g), wpn_group_name_en(g, true)); }
+static const char *group_card(int g) { return TR(wpn_group_name(g), wpn_group_name_en(g, false)); }
+static const char *category_of(const wpn_def_t *d) { return TR(d->category, d->category_en); }
+
 static lv_obj_t *text(lv_obj_t *parent, const lv_font_t *font, uint32_t color) {
     lv_obj_t *l = lv_label_create(parent);
     lv_obj_set_style_text_font(l, font, 0);
@@ -346,7 +353,7 @@ static void stat_row(lv_obj_t *parent, int y, const char *name, lv_obj_t **value
     lv_label_set_text(l, name);
     lv_obj_set_pos(l, 34, y);
     *value = text(parent, &app_font_cn16, COL_INK);
-    lv_obj_set_pos(*value, 76, y);
+    lv_obj_set_pos(*value, TR(76, 82), y);   // 英文标签（Rate / Mode）比两个汉字宽
     if (bar_out) *bar_out = bar(parent, 162, y + 7, 46, 5, COL_ACCENT);
 }
 
@@ -377,38 +384,40 @@ static void armory_build(void) {
     lv_obj_set_style_bg_opa(line, LV_OPA_COVER, 0);
     lv_obj_set_style_bg_color(line, lv_color_hex(COL_LINE), 0);
 
-    stat_row(scr, 232, "弹容", &s_ar_val_cap, &s_ar_bar_cap);
-    stat_row(scr, 252, "射速", &s_ar_val_rpm, &s_ar_bar_rpm);
-    stat_row(scr, 272, "模式", &s_ar_val_mode, NULL);
+    stat_row(scr, 232, TR("弹容", "Mag"), &s_ar_val_cap, &s_ar_bar_cap);
+    stat_row(scr, 252, TR("射速", "Rate"), &s_ar_val_rpm, &s_ar_bar_rpm);
+    stat_row(scr, 272, TR("模式", "Mode"), &s_ar_val_mode, NULL);
 
     lv_obj_t *hint = text(scr, &app_font_cn16, COL_MUTED);
-    lv_label_set_text(hint, "▲▼选择  OK装备  长按▲返回");
+    lv_label_set_text(hint, TR("▲▼选择  OK装备  长按▲返回", "▲▼ Pick  OK Equip  Hold▲ Back"));
+    lv_obj_set_style_text_font(hint, TR(&app_font_cn16, &app_font_cn12), 0);   // 英文版一行放不下 16 号字
     lv_obj_align(hint, LV_ALIGN_TOP_MID, 0, 294);
     lv_obj_set_style_text_opa(hint, LV_OPA_70, 0);
 }
 
 static void armory_show_weapon(int dir) {
     const wpn_def_t *d = weapon();
-    lv_label_set_text(s_ar_title, wpn_group_name(d->group));
+    // 英文全名 "Assault Rifles" 会顶到页码和电量，标题用短名，下方类别牌有全称
+    lv_label_set_text(s_ar_title, TR(group_title(d->group), group_card(d->group)));
     lv_label_set_text_fmt(s_ar_index, "%u/%u", (unsigned)(wpn_group_pos(WPN_DEFS, WPN_COUNT, s_weapon) + 1),
                           (unsigned)wpn_group_count(WPN_DEFS, WPN_COUNT, d->group));
     lv_obj_align_to(s_ar_index, s_ar_title, LV_ALIGN_OUT_RIGHT_MID, 8, 0);
     lv_label_set_text(s_ar_name, d->name);
     lv_obj_align(s_ar_name, LV_ALIGN_TOP_MID, 0, 40);
-    lv_label_set_text(s_ar_category, d->category);
+    lv_label_set_text(s_ar_category, category_of(d));
     lv_obj_align(s_ar_category, LV_ALIGN_TOP_MID, 0, 72);
 
     // 舞台坐标系里把枪居中在 (120, 62)
     gun_view_load(&s_ar_gun, s_weapon, 120 - d->body.w / 2, AR_GUN_CY - wpn_layout_height(d) / 2);
     lv_obj_set_pos(s_ar_floor, 120 - 78, wpn_layout_floor_cy(d, AR_GUN_CY) - 6);
 
-    lv_label_set_text_fmt(s_ar_val_cap, "%u 发", (unsigned)d->capacity);
-    lv_label_set_text_fmt(s_ar_val_rpm, "%u 发/分", (unsigned)d->rpm);
+    lv_label_set_text_fmt(s_ar_val_cap, TR("%u 发", "%u rds"), (unsigned)d->capacity);
+    lv_label_set_text_fmt(s_ar_val_rpm, TR("%u 发/分", "%u rpm"), (unsigned)d->rpm);
     char modes[48] = "";
     for (int m = 0; m < WPN_MODE_COUNT; m++) {
         if (!(d->modes & WPN_MODE_BIT(m))) continue;
         if (modes[0]) strncat(modes, "/", sizeof(modes) - strlen(modes) - 1);
-        strncat(modes, wpn_mode_name((wpn_mode_t)m), sizeof(modes) - strlen(modes) - 1);
+        strncat(modes, mode_name((wpn_mode_t)m), sizeof(modes) - strlen(modes) - 1);
     }
     lv_label_set_text(s_ar_val_mode, modes);
     lv_bar_set_value(s_ar_bar_cap, LV_MIN(1000, d->capacity * 1000 / 40), LV_ANIM_ON);
@@ -443,7 +452,7 @@ static void menu_close(void);
 static void category_build(void) {
     lv_obj_t *scr = s_cat_scr = screen_create();
     lv_obj_t *title = text(scr, &app_font_cn16, COL_ACCENT);
-    lv_label_set_text(title, "选择分类");
+    lv_label_set_text(title, TR("选择分类", "Categories"));
     lv_obj_set_pos(title, 34, 14);
     battery_create(scr, &s_bat_category);
 
@@ -486,7 +495,7 @@ static void category_build(void) {
             }
         }
         s_cat_name[g] = text(card, &app_font_cn24, COL_INK);
-        lv_label_set_text(s_cat_name[g], wpn_group_name(g));
+        lv_label_set_text(s_cat_name[g], group_card(g));
         lv_obj_align(s_cat_name[g], LV_ALIGN_LEFT_MID, 84, 0);
     }
 
@@ -497,13 +506,13 @@ static void category_build(void) {
     lv_obj_set_style_bg_opa(card, LV_OPA_COVER, 0);
     lv_obj_set_style_border_width(card, 1, 0);
     s_cat_set_name = text(card, &app_font_cn16, COL_INK);
-    lv_label_set_text(s_cat_set_name, "设置");
+    lv_label_set_text(s_cat_set_name, TR("设置", "Settings"));
     lv_obj_align(s_cat_set_name, LV_ALIGN_LEFT_MID, 14, 0);
     s_cat_set_val = text(card, &app_font_cn16, COL_MUTED);
     lv_obj_align(s_cat_set_val, LV_ALIGN_RIGHT_MID, -10, 0);
 
     lv_obj_t *hint = text(scr, &app_font_cn16, COL_MUTED);
-    lv_label_set_text(hint, "▲▼ 选择   OK 进入");
+    lv_label_set_text(hint, TR("▲▼ 选择   OK 进入", "▲▼ Select   OK Enter"));
     lv_obj_align(hint, LV_ALIGN_TOP_MID, 0, 298);
     lv_obj_set_style_text_opa(hint, LV_OPA_70, 0);
 }
@@ -513,8 +522,8 @@ static void category_refresh(void) {
     lv_obj_set_style_border_width(s_cat_set_card, s_cat_settings ? 2 : 1, 0);
     lv_obj_set_style_bg_color(s_cat_set_card, lv_color_hex(s_cat_settings ? 0x241F16 : 0x161C26), 0);
     lv_obj_set_style_text_color(s_cat_set_name, lv_color_hex(s_cat_settings ? COL_ACCENT : COL_INK), 0);
-    if (sfx_level()) lv_label_set_text_fmt(s_cat_set_val, "音量 %u", (unsigned)sfx_level());
-    else lv_label_set_text(s_cat_set_val, "静音");
+    if (sfx_level()) lv_label_set_text_fmt(s_cat_set_val, TR("音量 %u", "Vol %u"), (unsigned)sfx_level());
+    else lv_label_set_text(s_cat_set_val, TR("静音", "Muted"));
     lv_obj_align(s_cat_set_val, LV_ALIGN_RIGHT_MID, -10, 0);
     for (int g = 0; g < WPN_GROUP_COUNT; g++) {
         bool sel = g == s_group && !s_cat_settings;
@@ -546,7 +555,7 @@ static void category_enter(void) {
 static void settings_build(void) {
     lv_obj_t *scr = s_set_scr = screen_create();
     lv_obj_t *title = text(scr, &app_font_cn16, COL_ACCENT);
-    lv_label_set_text(title, "设置");
+    lv_label_set_text(title, TR("设置", "Settings"));
     lv_obj_set_pos(title, 34, 14);
     battery_create(scr, &s_bat_settings);
 
@@ -560,10 +569,10 @@ static void settings_build(void) {
     lv_obj_set_style_border_color(card, lv_color_hex(COL_ACCENT), 0);
 
     lv_obj_t *name = text(card, &app_font_cn24, COL_INK);
-    lv_label_set_text(name, "开火音效");
+    lv_label_set_text(name, TR("开火音效", "Sound FX"));
     lv_obj_align(name, LV_ALIGN_TOP_MID, 0, 14);
     lv_obj_t *sub = text(card, &app_font_cn16, COL_MUTED);
-    lv_label_set_text(sub, "射击、换弹、空仓声");
+    lv_label_set_text(sub, TR("射击、换弹、空仓声", "Shots, reloads, dry fire"));
     lv_obj_align(sub, LV_ALIGN_TOP_MID, 0, 46);
 
     s_set_val = text(card, &app_font_num48, COL_ACCENT);
@@ -583,7 +592,7 @@ static void settings_build(void) {
     }
 
     lv_obj_t *hint = text(scr, &app_font_cn16, COL_MUTED);
-    lv_label_set_text(hint, "▲ 加大   ▼ 减小\nOK 保存并返回");
+    lv_label_set_text(hint, TR("▲ 加大   ▼ 减小\nOK 保存并返回", "▲ Louder   ▼ Quieter\nOK Save & back"));
     lv_obj_set_style_text_align(hint, LV_TEXT_ALIGN_CENTER, 0);
     lv_obj_align(hint, LV_ALIGN_TOP_MID, 0, 264);
     lv_obj_set_style_text_opa(hint, LV_OPA_70, 0);
@@ -596,7 +605,7 @@ static void settings_refresh(void) {
         lv_obj_remove_flag(s_set_val, LV_OBJ_FLAG_HIDDEN);
         lv_obj_add_flag(s_set_unit, LV_OBJ_FLAG_HIDDEN);
     } else {
-        lv_label_set_text(s_set_unit, "静音");
+        lv_label_set_text(s_set_unit, TR("静音", "Muted"));
         lv_obj_add_flag(s_set_val, LV_OBJ_FLAG_HIDDEN);
         lv_obj_remove_flag(s_set_unit, LV_OBJ_FLAG_HIDDEN);
     }
@@ -696,8 +705,8 @@ static void range_build(void) {
 
     // 按键提示小字：对齐右侧三个物理键（屏幕高度三等分的中点 ≈ 53 / 160 / 267）
     s_rg_keys = plain(scr);
-    lv_obj_set_size(s_rg_keys, 60, 320);
-    lv_obj_set_pos(s_rg_keys, 240 - 60, 0);
+    lv_obj_set_size(s_rg_keys, 80, 320);
+    lv_obj_set_pos(s_rg_keys, 240 - 80, 0);
     static const int key_y[3] = { 53, 160, 267 };
     lv_obj_t **keys[3] = { &s_rg_key_up, &s_rg_key_down, &s_rg_key_ok };
     for (int i = 0; i < 3; i++) {
@@ -707,8 +716,8 @@ static void range_build(void) {
         lv_obj_set_style_text_opa(l, LV_OPA_80, 0);
         lv_obj_align(l, LV_ALIGN_TOP_RIGHT, -5, key_y[i] - 7);
     }
-    lv_label_set_text(s_rg_key_down, "换弹");
-    lv_label_set_text(s_rg_key_ok, "射击");
+    lv_label_set_text(s_rg_key_down, TR("换弹", "Reload"));
+    lv_label_set_text(s_rg_key_ok, TR("射击", "Fire"));
     menu_build(scr);
 }
 
@@ -736,7 +745,7 @@ static void menu_build(lv_obj_t *scr) {
     lv_obj_set_style_radius(s_menu, 14, 0);
 
     lv_obj_t *title = text(s_menu, &app_font_cn16, COL_ACCENT);
-    lv_label_set_text(title, "换枪");
+    lv_label_set_text(title, TR("换枪", "Weapons"));
     lv_obj_set_pos(title, 14, 7);
     s_menu_more_up = text(s_menu, &app_font_cn16, COL_MUTED);
     lv_label_set_text(s_menu_more_up, "▲");
@@ -757,7 +766,7 @@ static void menu_build(lv_obj_t *scr) {
     lv_label_set_text(s_menu_more_down, "▼");
     lv_obj_set_pos(s_menu_more_down, 168, 188);
     lv_obj_t *hint = text(s_menu, &app_font_cn16, COL_MUTED);
-    lv_label_set_text(hint, "OK 换上");
+    lv_label_set_text(hint, TR("OK 换上", "OK Equip"));
     lv_obj_set_pos(hint, 14, 188);
     lv_obj_add_flag(s_menu, LV_OBJ_FLAG_HIDDEN);
 }
@@ -779,9 +788,9 @@ static void menu_refresh(void) {
                   ? wpn_group_at(WPN_DEFS, WPN_COUNT, weapon()->group, (size_t)item) : WPN_COUNT;
         if (wi < WPN_COUNT) {
             lv_label_set_text(s_menu_name[i], WPN_DEFS[wi].name);
-            lv_label_set_text(s_menu_tag[i], wi == s_weapon ? "使用中" : WPN_DEFS[wi].category);
+            lv_label_set_text(s_menu_tag[i], wi == s_weapon ? TR("使用中", "In use") : TR(WPN_DEFS[wi].category, ""));   // 英文类别名太长会压住枪名
         } else {
-            lv_label_set_text(s_menu_name[i], item == menu_weapons() ? "返回军械库" : "选择分类");
+            lv_label_set_text(s_menu_name[i], item == menu_weapons() ? TR("返回军械库", "Armory") : TR("选择分类", "Categories"));
             lv_label_set_text(s_menu_tag[i], "");
         }
         lv_obj_align(s_menu_tag[i], LV_ALIGN_RIGHT_MID, -8, 0);
@@ -864,19 +873,19 @@ static void range_update_status(uint32_t now) {
     uint32_t color = COL_MUTED;
     lv_opa_t opa = LV_OPA_COVER;
     if (s_model.reloading) {
-        msg = "换弹中…";
+        msg = TR("换弹中…", "Reloading…");
         color = COL_ACCENT;
     } else if ((int32_t)(s_toast_until - now) > 0) {
         msg = s_toast;
         color = COL_INK;
     } else if (s_model.ammo == 0) {
-        msg = "空仓 · 按 ▼ 换弹";
+        msg = TR("空仓 · 按 ▼ 换弹", "Empty · ▼ to reload");
         color = COL_DANGER;
         opa = ((now / 400u) & 1u) ? LV_OPA_40 : LV_OPA_COVER;
     } else if (now - s_entered_at < HINT_MS) {
-        msg = "OK 开火  ▼ 换弹  ▲ 模式";
+        msg = TR("OK 开火  ▼ 换弹  ▲ 模式", "OK fire ▼ reload ▲ mode");
     } else if (now - s_entered_at < 2 * HINT_MS) {
-        msg = "长按 ▲ 换枪";
+        msg = TR("长按 ▲ 换枪", "Hold ▲ for weapons");
     }
     if (strcmp(lv_label_get_text(s_rg_status), msg) != 0) lv_label_set_text(s_rg_status, msg);
     lv_obj_set_style_text_color(s_rg_status, lv_color_hex(color), 0);
@@ -897,7 +906,7 @@ static void range_update_ammo(void) {
 }
 
 static void range_update_mode(void) {
-    lv_label_set_text(s_rg_mode, wpn_mode_name(s_model.mode));
+    lv_label_set_text(s_rg_mode, mode_name(s_model.mode));
 }
 
 static void spawn_shell(int bx, int by, uint32_t now) {
@@ -1004,11 +1013,11 @@ static void frame_cb(lv_timer_t *t) {
     if (ev & WPN_EV_MODE) {
         range_update_mode();
         char msg[32];
-        snprintf(msg, sizeof(msg), "切换为 %s", wpn_mode_name(s_model.mode));
+        snprintf(msg, sizeof(msg), TR("切换为 %s", "Mode: %s"), mode_name(s_model.mode));
         toast(msg, now);
     }
     if ((ev & WPN_EV_REJECT) && !s_model.reloading && s_model.ammo == s_model.capacity) {
-        toast("弹匣已满", now);
+        toast(TR("弹匣已满", "Magazine full"), now);
     }
 
     if (bx != s_last_body_x || by != s_last_body_y) {
@@ -1113,11 +1122,11 @@ static void range_enter(void) {
         lv_obj_add_flag(s_shells[i].obj, LV_OBJ_FLAG_HIDDEN);
     }
 
-    lv_label_set_text(s_rg_category, d->category);
+    lv_label_set_text(s_rg_category, category_of(d));
     lv_label_set_text(s_rg_name, d->name);
     // ▲：只有一种射击模式时不提示“切换模式”；两行时整块仍以 ▲ 键为中心
     bool multi = (d->modes & (d->modes - 1)) != 0;
-    lv_label_set_text(s_rg_key_up, multi ? "切换模式\n长按退出" : "长按退出");
+    lv_label_set_text(s_rg_key_up, multi ? TR("切换模式\n长按退出", "Mode\nHold: exit") : TR("长按退出", "Hold: exit"));
     lv_obj_align(s_rg_key_up, LV_ALIGN_TOP_RIGHT, -5, multi ? 53 - 14 : 53 - 7);
     s_trigger_up_at = now - KEY_HINT_SHOW_DELAY_MS;
     s_keys_visible = false;
@@ -1295,7 +1304,7 @@ void app_ui_key(bsp_btn_t btn, bsp_btn_ev_t ev) {
         if (ev == BSP_BTN_CLICK) {
             uint32_t r = wpn_model_next_mode(&s_model);
             if (r & WPN_EV_REJECT) {
-                toast(s_model.reloading ? "换弹中…" : "该武器只有一种模式", now);
+                toast(s_model.reloading ? TR("换弹中…", "Reloading…") : TR("该武器只有一种模式", "Only one fire mode"), now);
             }
             s_pending_ev |= r & ~WPN_EV_REJECT;
         } else if (ev == BSP_BTN_LONG) {

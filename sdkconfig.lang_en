@@ -1,0 +1,2 @@
+# English UI overlay: SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.lang_en"
+CONFIG_APP_LANG_EN=y

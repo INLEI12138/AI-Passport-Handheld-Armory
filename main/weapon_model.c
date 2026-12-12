@@ -334,3 +334,12 @@ const char *wpn_mode_name(wpn_mode_t mode) {
     default:             return "?";
     }
 }
+
+const char *wpn_mode_name_en(wpn_mode_t mode) {
+    switch (mode) {
+    case WPN_MODE_SEMI:  return "Semi";
+    case WPN_MODE_BURST: return "Burst";
+    case WPN_MODE_AUTO:  return "Auto";
+    default:             return "?";
+    }
+}

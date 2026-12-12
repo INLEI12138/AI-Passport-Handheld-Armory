@@ -6,6 +6,8 @@
 
 ![界面截图](media/screens.png)
 
+界面有**中文版和英文版**，由同一份代码编译，见[刷机](#刷机)。
+
 ## 枪械图鉴
 
 12 把枪，分 5 类：
@@ -26,7 +28,14 @@
 
 ## 刷机
 
-仓库里有编译好的合并固件 [`firmware/AI-Passport-Armory-full-0x0.bin`](firmware/AI-Passport-Armory-full-0x0.bin)，从地址 **0x0** 整片刷入即可。
+仓库里有编译好的合并固件，任选一个从地址 **0x0** 整片刷入：
+
+| 界面语言 | 固件 |
+| --- | --- |
+| 中文 | [`firmware/AI-Passport-Armory-full-0x0.bin`](firmware/AI-Passport-Armory-full-0x0.bin) |
+| 英文 | [`firmware/AI-Passport-Armory-full-0x0-en.bin`](firmware/AI-Passport-Armory-full-0x0-en.bin) |
+
+![英文界面](media/screens-en.png)
 
 - 设备用的是 ESP32-C3 原生 USB（USB Serial/JTAG），波特率不影响连接，刷写一般用 460800。设备不出现时，检查 USB 线能不能传数据，换个 USB 口，再看设备管理器里有没有新串口。
 - 命令行：
@@ -142,14 +151,18 @@
 
    ```bash
    source <ESP-IDF-v5.5.3>/export.sh
-   ./tools/validate.sh --firmware
+   ./tools/validate.sh --firmware                # 中文界面：build/FoloToy-AI-Passport-full.bin
+   APP_LANG=en ./tools/validate.sh --firmware    # 英文界面：build/FoloToy-AI-Passport-full-en.bin
    ```
+
+   界面语言是编译期选项（`main/Kconfig.projbuild` 的 `APP_LANGUAGE`，英文版叠加 `sdkconfig.lang_en`）。界面文案统一写成 `TR("中文", "English")`（`main/app_lang.h`）。英文类别名由导入工具按 `category` 查表生成，查不到时在清单里加 `"category_en"`。
 
 ## 代码结构
 
 | 路径 | 内容 |
 | --- | --- |
 | `main/app_ui.c` | 分类、设置、军械库、靶道四页 LVGL 界面 |
+| `main/app_lang.h`、`main/Kconfig.projbuild` | 编译期界面语言（中文 / 英文） |
 | `main/weapon_model.c/.h` | 射击/换弹状态机与动画姿态，纯逻辑，有 host 测试 |
 | `main/sfx.c/.h`、`main/sfx_mix.c/.h` | 音频任务、混音器（多声部叠加、按理论时刻排期、实测采样率纠偏） |
 | `main/main.c` | BSP 初始化、按键队列、息屏与深度睡眠 |

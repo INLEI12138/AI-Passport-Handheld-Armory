@@ -29422,7 +29422,7 @@ const wpn_sound_t WPN_SND_DRY = {1120, snd_18_dry};
 
 const wpn_def_t WPN_DEFS[] = {
     {
-        .id = "x95", .name = "X95", .category = "突击步枪", .group = 1,
+        .id = "x95", .name = "X95", .category = "突击步枪", .category_en = "Assault Rifle", .group = 1,
         .capacity = 30, .rpm = 850, .modes = 5, .default_mode = 2,
         .body = {178, 79, x95_body},
         .mag = {24, 51, x95_mag}, .mag_pos = {44, 29},
@@ -29437,7 +29437,7 @@ const wpn_def_t WPN_DEFS[] = {
         .snd_mag_in = {2560, snd_2_x95_mag_in}, .snd_rack = {3200, snd_3_x95_rack},
     },
     {
-        .id = "mcx", .name = "MCX", .category = "卡宾枪", .group = 1,
+        .id = "mcx", .name = "MCX", .category = "卡宾枪", .category_en = "Carbine", .group = 1,
         .capacity = 30, .rpm = 850, .modes = 5, .default_mode = 2,
         .body = {178, 66, mcx_body},
         .mag = {22, 40, mcx_mag}, .mag_pos = {80, 27},
@@ -29452,7 +29452,7 @@ const wpn_def_t WPN_DEFS[] = {
         .snd_mag_in = {2560, snd_2_x95_mag_in}, .snd_rack = {3200, snd_3_x95_rack},
     },
     {
-        .id = "xm7", .name = "XM7", .category = "步枪", .group = 2,
+        .id = "xm7", .name = "XM7", .category = "步枪", .category_en = "Rifle", .group = 2,
         .capacity = 20, .rpm = 750, .modes = 5, .default_mode = 2,
         .body = {178, 62, xm7_body},
         .mag = {16, 29, xm7_mag}, .mag_pos = {73, 33},
@@ -29467,7 +29467,7 @@ const wpn_def_t WPN_DEFS[] = {
         .snd_mag_in = {2560, snd_2_x95_mag_in}, .snd_rack = {3200, snd_3_x95_rack},
     },
     {
-        .id = "g28", .name = "G28", .category = "精确射手步枪", .group = 2,
+        .id = "g28", .name = "G28", .category = "精确射手步枪", .category_en = "DMR", .group = 2,
         .capacity = 20, .rpm = 600, .modes = 1, .default_mode = 0,
         .body = {178, 62, g28_body},
         .mag = {20, 32, g28_mag}, .mag_pos = {76, 27},
@@ -29482,7 +29482,7 @@ const wpn_def_t WPN_DEFS[] = {
         .snd_mag_in = {2560, snd_2_x95_mag_in}, .snd_rack = {3200, snd_3_x95_rack},
     },
     {
-        .id = "qbz191", .name = "QBZ-191", .category = "突击步枪", .group = 1,
+        .id = "qbz191", .name = "QBZ-191", .category = "突击步枪", .category_en = "Assault Rifle", .group = 1,
         .capacity = 30, .rpm = 750, .modes = 5, .default_mode = 2,
         .body = {178, 61, qbz191_body},
         .mag = {31, 40, qbz191_mag}, .mag_pos = {68, 21},
@@ -29497,7 +29497,7 @@ const wpn_def_t WPN_DEFS[] = {
         .snd_mag_in = {2560, snd_2_x95_mag_in}, .snd_rack = {3200, snd_3_x95_rack},
     },
     {
-        .id = "ak47", .name = "AK-47", .category = "突击步枪", .group = 1,
+        .id = "ak47", .name = "AK-47", .category = "突击步枪", .category_en = "Assault Rifle", .group = 1,
         .capacity = 30, .rpm = 600, .modes = 5, .default_mode = 2,
         .body = {178, 54, ak47_body},
         .mag = {32, 49, ak47_mag}, .mag_pos = {76, 5},
@@ -29512,7 +29512,7 @@ const wpn_def_t WPN_DEFS[] = {
         .snd_mag_in = {2560, snd_2_x95_mag_in}, .snd_rack = {3200, snd_3_x95_rack},
     },
     {
-        .id = "glock18c", .name = "GLOCK 18C", .category = "全自动手枪", .group = 0,
+        .id = "glock18c", .name = "GLOCK 18C", .category = "全自动手枪", .category_en = "Auto Pistol", .group = 0,
         .capacity = 33, .rpm = 1200, .modes = 5, .default_mode = 0,
         .body = {121, 123, glock18c_body},
         .mag = {56, 126, glock18c_mag}, .mag_pos = {1, -3},
@@ -29527,7 +29527,7 @@ const wpn_def_t WPN_DEFS[] = {
         .snd_mag_in = {2560, snd_11_glock18c_mag_in}, .snd_rack = {3200, snd_12_glock18c_rack},
     },
     {
-        .id = "p320", .name = "P320", .category = "手枪", .group = 0,
+        .id = "p320", .name = "P320", .category = "手枪", .category_en = "Pistol", .group = 0,
         .capacity = 21, .rpm = 450, .modes = 1, .default_mode = 0,
         .body = {163, 126, p320_body},
         .mag = {67, 100, p320_mag}, .mag_pos = {7, 26},
@@ -29542,7 +29542,7 @@ const wpn_def_t WPN_DEFS[] = {
         .snd_mag_in = {2560, snd_11_glock18c_mag_in}, .snd_rack = {3200, snd_12_glock18c_rack},
     },
     {
-        .id = "mp5", .name = "MP5", .category = "冲锋枪", .group = 3,
+        .id = "mp5", .name = "MP5", .category = "冲锋枪", .category_en = "SMG", .group = 3,
         .capacity = 30, .rpm = 800, .modes = 5, .default_mode = 0,
         .body = {178, 71, mp5_body},
         .mag = {28, 50, mp5_mag}, .mag_pos = {109, 21},
@@ -29557,7 +29557,7 @@ const wpn_def_t WPN_DEFS[] = {
         .snd_mag_in = {2560, snd_2_x95_mag_in}, .snd_rack = {3200, snd_3_x95_rack},
     },
     {
-        .id = "vector", .name = "Vector", .category = "冲锋枪", .group = 3,
+        .id = "vector", .name = "Vector", .category = "冲锋枪", .category_en = "SMG", .group = 3,
         .capacity = 33, .rpm = 1200, .modes = 5, .default_mode = 2,
         .body = {178, 73, vector_body},
         .mag = {27, 54, vector_mag}, .mag_pos = {76, 18},
@@ -29572,7 +29572,7 @@ const wpn_def_t WPN_DEFS[] = {
         .snd_mag_in = {2560, snd_2_x95_mag_in}, .snd_rack = {3200, snd_3_x95_rack},
     },
     {
-        .id = "mp7", .name = "MP7A1", .category = "冲锋枪", .group = 3,
+        .id = "mp7", .name = "MP7A1", .category = "冲锋枪", .category_en = "SMG", .group = 3,
         .capacity = 40, .rpm = 950, .modes = 5, .default_mode = 2,
         .body = {178, 71, mp7_body},
         .mag = {18, 56, mp7_mag}, .mag_pos = {69, 15},
@@ -29587,7 +29587,7 @@ const wpn_def_t WPN_DEFS[] = {
         .snd_mag_in = {2560, snd_2_x95_mag_in}, .snd_rack = {3200, snd_3_x95_rack},
     },
     {
-        .id = "aa12", .name = "AA-12", .category = "全自动霰弹枪", .group = 4,
+        .id = "aa12", .name = "AA-12", .category = "全自动霰弹枪", .category_en = "Auto Shotgun", .group = 4,
         .capacity = 8, .rpm = 300, .modes = 5, .default_mode = 0,
         .body = {178, 72, aa12_body},
         .mag = {18, 47, aa12_mag}, .mag_pos = {87, 25},

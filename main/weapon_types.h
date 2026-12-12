@@ -59,7 +59,8 @@ typedef struct {
 typedef struct {
     const char *id;          // ASCII，日志用
     const char *name;        // UTF-8 显示名，字形已收录进生成字体
-    const char *category;    // UTF-8 类别标签，例如“全自动手枪”（显示用）
+    const char *category;
+    const char *category_en; // 英文界面用的类别名（导入工具生成）    // UTF-8 类别标签，例如“全自动手枪”（显示用）
     uint8_t group;           // wpn_group_t：分类菜单归属
 
     uint16_t capacity;       // 弹匣容量

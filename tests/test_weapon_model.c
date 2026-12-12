@@ -121,6 +121,7 @@ static void test_modes(void) {
     wpn_model_init(&m, 30, 600, WPN_MODE_BIT(WPN_MODE_SEMI), WPN_MODE_SEMI, false);
     assert(wpn_model_next_mode(&m) == WPN_EV_REJECT);
     assert(strcmp(wpn_mode_name(WPN_MODE_BURST), "三连发") == 0);
+    assert(strcmp(wpn_mode_name_en(WPN_MODE_AUTO), "Auto") == 0);
 }
 
 static void test_reload_empty(void) {

@@ -138,3 +138,4 @@ bool wpn_shell_offset(uint32_t t_ms, uint32_t seed, int16_t *dx, int16_t *dy, ui
 
 // 模式名（UTF-8，界面用）。
 const char *wpn_mode_name(wpn_mode_t mode);
+const char *wpn_mode_name_en(wpn_mode_t mode);
